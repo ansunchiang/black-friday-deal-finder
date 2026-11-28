@@ -1,2 +1,4 @@
-/out/
-.DS_Store
+/out
+/.DS_Store
+app/.DS_Store
+screenshots/.DS_Store
