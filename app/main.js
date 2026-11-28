@@ -15,6 +15,12 @@ const summary = { first: checks[0], last: checks.at(-1), stores: stores.length, 
 const brand = 'Drop Ledger';
 let navigation = 0;
 
+function linkToCurrentFilters(filters) {
+  const query = routeQuery(filters);
+  finderNav.href = `#/${query}`;
+  checksNav.href = `#/how-we-check${query}`;
+}
+
 function showResults(form, filters) {
   const matches = matchingDeals(deals, filters);
   const refinements = [filters.category, filters.store, filters.min && `${filters.min}%+`, filters.verdict].filter(Boolean);
@@ -40,6 +46,7 @@ function mountFinder(filters) {
     const current = readFilters(values, categories, stores, verdictLabels);
     if (current.sort === 'best') current.sort = '';
     history.replaceState(null, '', `#/${routeQuery(current)}`);
+    linkToCurrentFilters(current);
     showResults(form, current);
   }
 
@@ -78,13 +85,14 @@ async function navigate(moveFocus) {
   } else if (view === 'checks') {
     const { renderMethod } = await import('./js/render-method.js');
     if (revision !== navigation) return;
-    content.innerHTML = renderMethod(summary);
+    content.innerHTML = renderMethod(summary, filters);
     document.title = `How we check — ${brand}`;
   } else {
     mountFinder(filters);
     document.title = `${brand} — Black Friday & Cyber Monday`;
   }
 
+  linkToCurrentFilters(filters);
   for (const [link, current] of [[finderNav, view === 'finder'], [checksNav, view === 'checks']]) {
     if (current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

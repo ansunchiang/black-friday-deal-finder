@@ -18,7 +18,7 @@
   background: radial-gradient(ellipse at 88% 120%, #72449f 0, transparent 64%), var(--ink);
   color: white;
 }
-.deal-intro { padding: 16px 5px 17px 12px; align-self: center; }
+.deal-intro { padding: 10px 5px 11px 12px; align-self: center; }
 .section-label {
   display: flex;
   align-items: center;
@@ -29,9 +29,9 @@
   font-weight: 830;
 }
 .deal-intro .section-label { color: var(--lime); text-transform: uppercase; }
-.detail h1 { font-size: clamp(34px, 5.3vw, 72px); font-weight: 840; letter-spacing: -.065em; line-height: 1.04; margin: 8px 0 12px; }
+.detail h1 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 840; letter-spacing: -.065em; line-height: 1.04; margin: 8px 0 12px; }
 .detail-check { display: flex; align-items: center; gap: 6px; color: #eee3f6; font-weight: 690; }
-.condition { background: #ffffff13; border-left: 3px solid var(--lime); margin-top: 15px; padding: 8px 10px; color: #f9f0ff; max-width: 590px; }
+.condition { background: #ffffff13; border-left: 3px solid var(--lime); margin-top: 15px; padding: 8px 10px; color: #f9f0ff; max-width: 690px; }
 .price-ticket {
   min-width: 0;
   display: grid;
@@ -72,6 +72,7 @@
 }
 .compare-store, .compare-price { display: grid; }
 .compare-store time { color: var(--muted); font-size: 13px; }
+.compare-promo { color: var(--plum); font-size: 13px; font-weight: 760; }
 .compare-price { justify-items: end; }
 .compare-price strong { font-size: 22px; line-height: 1.16; letter-spacing: -.045em; }
 .price-gap { color: var(--muted); font-size: 13px; font-weight: 650; }
@@ -86,4 +87,9 @@
   .deal-hero { gap: 12px; padding: 13px; }
   .deal-intro { padding: 5px 3px; }
   .price-ticket, .receipt-panel { padding: 13px; }
+}
+
+@media (min-width: 681px) {
+  .compare-store { grid-template-columns: max-content 1fr; column-gap: 8px; align-items: baseline; }
+  .compare-store time { grid-row: 2; grid-column: 1 / -1; }
 }

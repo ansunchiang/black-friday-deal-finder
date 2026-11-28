@@ -9,8 +9,7 @@ const verdictRank = new Map([
   ['Record low', 0], ['Good price', 1], ['Routine sale', 2], ['Unverified', 3], ['Inflated list', 4],
 ]);
 const searchCategories = {
-  'Floor care': 'vacuum vacuum cleaner mop',
-  Audio: 'sound speaker headphones earbuds',
+  'Floor care': 'vacuum',
   TVs: 'television',
   Laptops: 'notebook computer',
 };
@@ -46,7 +45,7 @@ export function matchingDeals(deals, filters) {
   const words = filters.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const order = orderBy[filters.sort || 'best'];
   return deals.filter((deal) => {
-    const terms = `${deal.title} ${deal.store} ${deal.category} ${deal.note} ${searchCategories[deal.category] ?? ''}`.toLowerCase();
+    const terms = [deal.title, deal.store, deal.category, deal.note, deal.evidence, searchCategories[deal.category]].join(' ').toLowerCase();
     return words.every((word) => terms.includes(word))
       && (!filters.category || filters.category === deal.category)
       && (!filters.store || filters.store === deal.store)

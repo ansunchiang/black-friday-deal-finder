@@ -103,3 +103,9 @@ svg { flex: none; vertical-align: middle; }
   .brand svg { width: 29px; height: 29px; }
   .nav-links { font-size: 13px; gap: 12px; }
 }
+
+@media (max-width: 360px) {
+  .brand { font-size: 19px; }
+  .brand svg { width: 25px; height: 25px; }
+  .nav-links { gap: 8px; font-size: 12px; }
+}

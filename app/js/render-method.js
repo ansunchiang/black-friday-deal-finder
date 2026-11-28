@@ -1,10 +1,11 @@
-import { checkRange } from './format.js';
+import { checkRange, escapeHTML as safe } from './format.js';
 import { icon } from './icons.js';
+import { routeQuery } from './router.js';
 import { verdictClass, verdictRules } from './verdict.js';
 
-export function renderMethod(summary) {
+export function renderMethod(summary, filters) {
   return `<div class="wrap detail method">
-    <a class="back-link" href="#/">${icon('back')} Back to deals</a>
+    <a class="back-link" href="${safe(`#/${routeQuery(filters)}`)}">${icon('back')} Back to deals</a>
     <h1 id="view-title" tabindex="-1">How we check</h1>
     <p class="method-intro">Each offer links to the product and the page where we read the US price. Check the timestamp for that offer and confirm stock and final price at the store.</p>
     <div class="detail-grid">

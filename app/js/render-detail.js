@@ -5,8 +5,8 @@ import { icon } from './icons.js';
 import { dealPath, routeQuery } from './router.js';
 import { dealVerdict, verdictClass, verdictRules } from './verdict.js';
 
-function externalLink(url, label, classes = '') {
-  return `<a class="${classes}" href="${safe(url)}" target="_blank" rel="noopener">${safe(label)} ${icon('out')}</a>`;
+function externalLink(url, label, classes = '', accessibleLabel = label) {
+  return `<a class="${classes}" href="${safe(url)}" target="_blank" rel="noopener" aria-label="${safe(accessibleLabel)}">${safe(label)} ${icon('out')}</a>`;
 }
 
 function sourceLine(source, label) {
@@ -26,12 +26,13 @@ function renderComparison(offers, selected, filters) {
         <div class="compare-store">
           <a href="${safe(dealPath(offer.id, filters))}"${offer.id === selected.id ? ' aria-current="page"' : ''}>${safe(offer.store)}</a>
           <time datetime="${offer.checked}">${checkTime(offer.checked)}</time>
+          ${offer.promo ? `<span class="compare-promo">${safe(offer.promo)}</span>` : ''}
         </div>
         <div class="compare-price">
           <strong>${money(offer.price)}</strong>
           ${offer.price === best ? `<span class="verdict record-low">${tied ? 'Tied best' : 'Best price'}</span>` : `<span class="price-gap">+${money(offer.price - best)}</span>`}
         </div>
-        ${externalLink(offer.url, 'Shop', 'shop-link')}
+        ${externalLink(offer.url, 'Shop', 'shop-link', `Shop at ${offer.store}`)}
       </li>`).join('')}
     </ul>
   </section>`;

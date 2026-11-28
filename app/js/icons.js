@@ -15,6 +15,7 @@ const paths = {
   'Smart home': '<path d="m1.5 7 6.5-5 6.5 5M3 6v7h10V6M6 10l2-2 2 2"/>',
   'Floor care': '<path d="M9 2 5 10m1-1 5 3v2H2v-2L6 9Z"/>',
   'Personal care': '<path d="M6 2h4v4l2 3v5H4V9l2-3zM4 10h8"/>',
+  Phones: '<rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/>',
   Tools: '<path d="m3 13 5.5-5.5M7 5.5l2-3 1.5 2L13 3l1 1-1.5 2.5L11 8l-2.5-.5L3 13z"/>',
 };
 
